@@ -1,0 +1,8 @@
+node_modules
+dist-standalone/.tmp
+src-tauri/target
+src-tauri/gen
+*.log
+.DS_Store
+# UWAGA: katalog assets/ (zbudowana aplikacja) JEST commitowany –
+# dzięki temu GitHub Pages może serwować index.html bez kroku budowania.

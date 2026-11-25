@@ -1,0 +1,138 @@
+/* ─────────────────────────────────────────────────────────────
+   Tokeny projektu – JEDEN system wizualny dla całej aplikacji:
+   „dokumenty komisji wyborczej i Sejmu”.
+     • papierowe arkusze z tuszowym obramowaniem (karty),
+     • nagłówki szeryfowe, liczby krojem maszynowym (mono),
+     • jeden akcent – czerwień (aktywna zakładka, pieczęć, główny przycisk),
+     • czarne „instrumenty”: winieta u góry i tablica wyników w sali.
+   Motyw: <html data-theme="light|dark">.
+   ───────────────────────────────────────────────────────────── */
+:root {
+  --font-body: 'Work Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-serif: 'IBM Plex Serif', 'Iowan Old Style', Georgia, serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, Consolas, monospace;
+  --font-display: var(--font-serif);
+  --font-num: var(--font-mono);
+
+  --fs-xs: 0.78rem;
+  --fs-sm: 0.9rem;
+  --fs-md: 1rem;
+  --fs-lg: 1.2rem;
+  --fs-xl: 1.55rem;
+  --fs-xxl: 2.2rem;
+
+  --radius-sm: 0;
+  --radius: 2px;
+  --radius-lg: 2px;
+  --radius-pill: 0;
+  --card-border: 1px solid var(--ink);
+  --card-border-strong: 3px double var(--ink);
+
+  --gap: 1rem;
+  --gap-lg: 1.5rem;
+  --touch: 44px;
+  --transition: 160ms ease;
+}
+
+/* ───── Jasny – papier, czarny tusz, czerwień ───── */
+:root,
+[data-theme='light'] {
+  --bg: #efe8d8;
+  --surface: #fffdf7;
+  --surface-2: #f7f2e6;
+  --surface-3: #e8e0cc;
+  --ink: #1a1a1a;
+  --ink-soft: #33302a;
+  --muted: #5a5245;
+  --border: #d8cfbc;
+  --border-strong: #8a7f69;
+  --rule: #b9ae97;
+
+  --primary: #1a1a1a;
+  --primary-ink: #fffdf7;
+  --primary-soft: #e8e0cc;
+  --accent: #b3121f;
+  --accent-ink: #ffffff;
+  --accent-soft: #f6dcd8;
+
+  /* Główny przycisk działania (np. „Zamknij głosowanie”) */
+  --console: #b3121f;
+  --console-ink: #ffffff;
+
+  /* Czarne „instrumenty”: winieta i tablica wyników */
+  --masthead: #1a1a1a;
+  --masthead-ink: #efe8d8;
+  --masthead-muted: #c9bfa8;
+  --masthead-line: #4a4438;
+  --masthead-active: #e0313f;
+  --scoreboard: #1a1a1a;
+
+  --ok: #1f6b3a;
+  --ok-soft: #dcefdc;
+  --bad: #b3121f;
+  --bad-soft: #f6dcd8;
+  --warn: #8a5a00;
+  --warn-soft: #f6e7c4;
+  --info-soft: #ebe4d3;
+  --stamp-ok: #1f6b3a;
+
+  --vote-za: #1f8a55;
+  --vote-przeciw: #c8352c;
+  --vote-wstrz: #b8860b;
+  --vote-absent: #c9bfa8;
+  --seat-empty: #ddd4c0;
+
+  --shadow-sm: 0 1px 0 #d8cfbc;
+  --shadow: 0 2px 0 #d8cfbc, 0 18px 40px -26px rgb(40 30 10 / 45%);
+  --focus: 0 0 0 3px rgb(179 18 31 / 35%);
+}
+
+/* ───── Ciemny – „archiwum nocą” ───── */
+[data-theme='dark'] {
+  --bg: #15130f;
+  --surface: #1f1c17;
+  --surface-2: #26221c;
+  --surface-3: #2f2a22;
+  --ink: #efe8d8;
+  --ink-soft: #ddd4c0;
+  --muted: #b8ad95;
+  --border: #3d372d;
+  --border-strong: #6b6250;
+  --rule: #4a4438;
+
+  --primary: #efe8d8;
+  --primary-ink: #15130f;
+  --primary-soft: #2f2a22;
+  --accent: #ff6970;
+  --accent-ink: #15130f;
+  --accent-soft: #3a1c1c;
+
+  --console: #e0313f;
+  --console-ink: #ffffff;
+
+  --masthead: #0b0a08;
+  --masthead-ink: #efe8d8;
+  --masthead-muted: #b8ad95;
+  --masthead-line: #3d372d;
+  --masthead-active: #ff6970;
+  --scoreboard: #0b0a08;
+
+  --ok: #7ed39a;
+  --ok-soft: #1c2e21;
+  --bad: #ff8a8a;
+  --bad-soft: #3a1c1c;
+  --warn: #f2c66d;
+  --warn-soft: #362a0f;
+  --info-soft: #26221c;
+  --stamp-ok: #7ed39a;
+
+  --vote-za: #4ccf8a;
+  --vote-przeciw: #ff6f66;
+  --vote-wstrz: #f5be4f;
+  --vote-absent: #4a4438;
+  --seat-empty: #3d372d;
+
+  --shadow-sm: 0 1px 0 #000;
+  --shadow: 0 18px 40px -24px rgb(0 0 0 / 80%);
+  --focus: 0 0 0 3px rgb(255 105 112 / 40%);
+}

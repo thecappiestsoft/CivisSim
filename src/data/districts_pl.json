@@ -1,0 +1,248 @@
+[
+  {
+    "id": "okr_1",
+    "no": 1,
+    "name": "Legnica",
+    "seats": 12
+  },
+  {
+    "id": "okr_2",
+    "no": 2,
+    "name": "Wałbrzych",
+    "seats": 8
+  },
+  {
+    "id": "okr_3",
+    "no": 3,
+    "name": "Wrocław",
+    "seats": 14
+  },
+  {
+    "id": "okr_4",
+    "no": 4,
+    "name": "Bydgoszcz",
+    "seats": 12
+  },
+  {
+    "id": "okr_5",
+    "no": 5,
+    "name": "Toruń",
+    "seats": 13
+  },
+  {
+    "id": "okr_6",
+    "no": 6,
+    "name": "Lublin",
+    "seats": 15
+  },
+  {
+    "id": "okr_7",
+    "no": 7,
+    "name": "Chełm",
+    "seats": 12
+  },
+  {
+    "id": "okr_8",
+    "no": 8,
+    "name": "Zielona Góra",
+    "seats": 12
+  },
+  {
+    "id": "okr_9",
+    "no": 9,
+    "name": "Łódź",
+    "seats": 10
+  },
+  {
+    "id": "okr_10",
+    "no": 10,
+    "name": "Piotrków Trybunalski",
+    "seats": 9
+  },
+  {
+    "id": "okr_11",
+    "no": 11,
+    "name": "Sieradz",
+    "seats": 12
+  },
+  {
+    "id": "okr_12",
+    "no": 12,
+    "name": "Chrzanów",
+    "seats": 8
+  },
+  {
+    "id": "okr_13",
+    "no": 13,
+    "name": "Kraków",
+    "seats": 14
+  },
+  {
+    "id": "okr_14",
+    "no": 14,
+    "name": "Nowy Sącz",
+    "seats": 10
+  },
+  {
+    "id": "okr_15",
+    "no": 15,
+    "name": "Tarnów",
+    "seats": 9
+  },
+  {
+    "id": "okr_16",
+    "no": 16,
+    "name": "Płock",
+    "seats": 10
+  },
+  {
+    "id": "okr_17",
+    "no": 17,
+    "name": "Radom",
+    "seats": 9
+  },
+  {
+    "id": "okr_18",
+    "no": 18,
+    "name": "Siedlce",
+    "seats": 12
+  },
+  {
+    "id": "okr_19",
+    "no": 19,
+    "name": "Warszawa",
+    "seats": 20
+  },
+  {
+    "id": "okr_20",
+    "no": 20,
+    "name": "Warszawa II",
+    "seats": 12
+  },
+  {
+    "id": "okr_21",
+    "no": 21,
+    "name": "Opole",
+    "seats": 12
+  },
+  {
+    "id": "okr_22",
+    "no": 22,
+    "name": "Krosno",
+    "seats": 11
+  },
+  {
+    "id": "okr_23",
+    "no": 23,
+    "name": "Rzeszów",
+    "seats": 15
+  },
+  {
+    "id": "okr_24",
+    "no": 24,
+    "name": "Białystok",
+    "seats": 14
+  },
+  {
+    "id": "okr_25",
+    "no": 25,
+    "name": "Gdańsk",
+    "seats": 12
+  },
+  {
+    "id": "okr_26",
+    "no": 26,
+    "name": "Gdynia",
+    "seats": 14
+  },
+  {
+    "id": "okr_27",
+    "no": 27,
+    "name": "Bielsko-Biała",
+    "seats": 9
+  },
+  {
+    "id": "okr_28",
+    "no": 28,
+    "name": "Częstochowa",
+    "seats": 7
+  },
+  {
+    "id": "okr_29",
+    "no": 29,
+    "name": "Gliwice",
+    "seats": 9
+  },
+  {
+    "id": "okr_30",
+    "no": 30,
+    "name": "Rybnik",
+    "seats": 9
+  },
+  {
+    "id": "okr_31",
+    "no": 31,
+    "name": "Katowice",
+    "seats": 12
+  },
+  {
+    "id": "okr_32",
+    "no": 32,
+    "name": "Sosnowiec",
+    "seats": 9
+  },
+  {
+    "id": "okr_33",
+    "no": 33,
+    "name": "Kielce",
+    "seats": 16
+  },
+  {
+    "id": "okr_34",
+    "no": 34,
+    "name": "Elbląg",
+    "seats": 8
+  },
+  {
+    "id": "okr_35",
+    "no": 35,
+    "name": "Olsztyn",
+    "seats": 10
+  },
+  {
+    "id": "okr_36",
+    "no": 36,
+    "name": "Kalisz",
+    "seats": 12
+  },
+  {
+    "id": "okr_37",
+    "no": 37,
+    "name": "Konin",
+    "seats": 9
+  },
+  {
+    "id": "okr_38",
+    "no": 38,
+    "name": "Piła",
+    "seats": 9
+  },
+  {
+    "id": "okr_39",
+    "no": 39,
+    "name": "Poznań",
+    "seats": 10
+  },
+  {
+    "id": "okr_40",
+    "no": 40,
+    "name": "Koszalin",
+    "seats": 8
+  },
+  {
+    "id": "okr_41",
+    "no": 41,
+    "name": "Szczecin",
+    "seats": 12
+  }
+]

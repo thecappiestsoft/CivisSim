@@ -1,0 +1,560 @@
+/* B · Sala plenarna: porządek obrad, sala z tablicą wyników, pulpit marszałka, kluby */
+
+/* ── Porządek obrad ── */
+.agenda {
+  display: grid;
+  grid-template-columns: minmax(280px, 0.9fr) minmax(0, 1.6fr);
+  gap: 1.2rem 2.4rem;
+  align-items: center;
+  padding: 1.3rem 1.6rem;
+  background: var(--surface);
+  border: var(--card-border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow);
+}
+
+.agenda__bill {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  min-width: 0;
+}
+
+.agenda__title {
+  width: 100%;
+  border: 0;
+  border-bottom: 1px solid transparent;
+  background: transparent;
+  font-family: var(--font-display);
+  font-size: 1.9rem;
+  font-weight: 700;
+  line-height: 1.05;
+  padding: 0.1rem 0;
+  resize: none;
+  overflow: hidden;
+  color: var(--ink);
+}
+.agenda__title:hover,
+.agenda__title:focus {
+  border-bottom-color: var(--border-strong);
+}
+
+.agenda__summary {
+  color: var(--muted);
+  font-size: var(--fs-sm);
+  margin: 0;
+}
+
+.agenda__controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 0.3rem;
+}
+
+.agenda__select {
+  flex: 1 1 220px;
+  width: auto;
+  background: var(--surface-2);
+}
+
+@media (max-width: 1000px) {
+  .agenda {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* Ścieżka legislacyjna */
+.stage-tracker {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  padding: 0;
+  margin: 0;
+}
+.stage-tracker__step {
+  position: relative;
+  flex: 1 1 0;
+  min-width: 100px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  text-align: center;
+  font-size: var(--fs-sm);
+  padding: 0 0.3rem;
+}
+.stage-tracker__step::before {
+  content: '';
+  position: absolute;
+  top: 13px;
+  left: -50%;
+  right: 50%;
+  height: 3px;
+  background: var(--border);
+}
+.stage-tracker__step:first-child::before {
+  display: none;
+}
+.stage-tracker__dot {
+  position: relative;
+  z-index: 1;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 2px solid var(--border-strong);
+  background: var(--surface);
+}
+.stage-tracker__label {
+  color: var(--muted);
+  font-weight: 600;
+  line-height: 1.25;
+}
+.stage-tracker__step.is-done::before,
+.stage-tracker__step.is-current::before {
+  background: var(--ink);
+}
+.stage-tracker__step.is-done .stage-tracker__dot {
+  background: var(--ink);
+  border-color: var(--ink);
+}
+.stage-tracker__step.is-current .stage-tracker__dot {
+  border: 3px solid var(--accent);
+  box-shadow: 0 0 0 6px var(--accent-soft);
+}
+.stage-tracker__step.is-current .stage-tracker__label {
+  color: var(--ink);
+  font-weight: 700;
+}
+.stage-tracker__final.is-enacted .stage-tracker__dot {
+  background: var(--ok);
+  border-color: var(--ok);
+}
+.stage-tracker__final.is-rejected .stage-tracker__dot {
+  background: var(--bad);
+  border-color: var(--bad);
+}
+.stage-tracker__final.is-enacted .stage-tracker__label {
+  color: var(--ok);
+}
+.stage-tracker__final.is-rejected .stage-tracker__label {
+  color: var(--bad);
+}
+.stage-tracker__final.is-enacted::before,
+.stage-tracker__final.is-rejected::before {
+  background: var(--ink);
+}
+
+/* ── Sala ── */
+.chamber-card .card__body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+
+.hemicycle-wrap {
+  position: relative;
+  padding: 0 0.5rem;
+}
+.hemicycle {
+  display: block;
+  width: 100%;
+  max-height: 440px;
+}
+.hemicycle circle {
+  transition: fill 300ms ease;
+}
+.hemicycle__caption {
+  margin-top: 0.6rem;
+  padding-top: 0.6rem;
+  border-top: 1px dashed var(--rule);
+  text-align: center;
+}
+.hemicycle__caption-main {
+  font-family: var(--font-display);
+  font-size: 1.6rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.legend {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.4rem 1.1rem;
+  font-size: var(--fs-sm);
+}
+
+/* Tablica wyników – jak w sali sejmowej */
+.scoreboard {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 2px;
+  background: var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+.scoreboard__cell {
+  background: var(--scoreboard);
+  padding: 0.7rem 1rem 0.6rem;
+  display: flex;
+  flex-direction: column;
+}
+.scoreboard__cell span {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+}
+.scoreboard__cell b {
+  font-family: var(--font-num);
+  font-size: clamp(2rem, 3.4vw, 3rem);
+  font-weight: 700;
+  line-height: 1;
+}
+.scoreboard__cell--za {
+  color: #43c984;
+}
+.scoreboard__cell--przeciw {
+  color: #ff6f66;
+}
+.scoreboard__cell--wstrz {
+  color: #f5be4f;
+}
+.scoreboard__cell--absent {
+  color: #a3b0c6;
+}
+.scoreboard__verdict {
+  grid-column: 1 / -1;
+  background: var(--scoreboard);
+  text-align: center;
+  padding: 0.45rem;
+  font-family: var(--font-num);
+  font-size: 1.3rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+.scoreboard__verdict small {
+  font-family: var(--font-body);
+  font-size: 0.8rem;
+  letter-spacing: 0.04em;
+}
+.scoreboard__verdict.is-ok {
+  color: #43c984;
+}
+.scoreboard__verdict.is-bad {
+  color: #ff6f66;
+}
+
+/* ── Pulpit marszałka ── */
+.console {
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+  padding: 1.4rem 1.5rem 1.6rem;
+  background: var(--surface);
+  border: var(--card-border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow);
+  min-width: 0;
+}
+.console--enacted {
+  border-color: var(--ok);
+}
+.console--rejected {
+  border-color: var(--bad);
+}
+
+.console__title {
+  font-size: 1.9rem;
+}
+.console__stage {
+  display: inline-block;
+  margin-top: 0.5rem;
+  padding: 0.2rem 0.6rem;
+  border: 2px solid var(--accent);
+  color: var(--accent);
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  transform: rotate(-1.5deg);
+}
+.console__desc {
+  margin: 0.6rem 0 0;
+  color: var(--ink-soft);
+  font-size: var(--fs-sm);
+}
+
+.finished {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.7rem;
+  padding: 0.6rem 0 0;
+}
+.finished__seal {
+  font-size: 3rem;
+  width: 96px;
+  height: 96px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--surface-3);
+}
+.console--enacted .finished__seal {
+  background: var(--ok-soft);
+  color: var(--ok);
+}
+.console--rejected .finished__seal {
+  background: var(--bad-soft);
+  color: var(--bad);
+}
+.finished__title {
+  font-family: var(--font-display);
+  font-size: 1.7rem;
+  font-weight: 700;
+}
+
+.amendment-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 0.35rem;
+}
+.amendment-list li {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.6rem;
+  align-items: center;
+  padding: 0.5rem 0.75rem;
+  border-radius: var(--radius-sm);
+  background: var(--surface-2);
+}
+
+.president-name {
+  font-family: var(--font-display);
+  font-size: 2rem;
+  font-weight: 700;
+  text-align: center;
+  margin: 0;
+}
+
+/* Panel głosowania */
+.vote-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+}
+.vote-panel__head {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+.vote-panel__head h3 {
+  margin: 0;
+  font-size: 1.35rem;
+}
+.vote-panel__head .segmented {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+.vote-panel__head .segmented__option {
+  min-height: 48px;
+}
+
+.rule-pill {
+  margin: 0;
+  padding: 0.6rem 0.85rem;
+  border-radius: var(--radius-sm);
+  background: var(--primary-soft);
+  color: var(--ink);
+  font-weight: 600;
+  font-size: var(--fs-sm);
+  border-left: 4px solid var(--accent);
+}
+
+.counters {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+.counter {
+  display: grid;
+  grid-template-columns: minmax(120px, 0.8fr) minmax(0, 1.4fr);
+  align-items: center;
+  gap: 0.8rem;
+  padding: 0.6rem 0.8rem;
+  background: var(--surface-2);
+  border-radius: var(--radius);
+  border-left: 6px solid;
+}
+.counter--za {
+  border-color: var(--vote-za);
+}
+.counter--przeciw {
+  border-color: var(--vote-przeciw);
+}
+.counter--wstrz {
+  border-color: var(--vote-wstrz);
+}
+.counter__label {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  font-size: var(--fs-sm);
+}
+.counter--za .counter__label svg {
+  color: var(--vote-za);
+}
+.counter--przeciw .counter__label svg {
+  color: var(--vote-przeciw);
+}
+.counter--wstrz .counter__label svg {
+  color: var(--vote-wstrz);
+}
+.counter__row {
+  display: grid;
+  grid-template-columns: 50px minmax(0, 1fr) 50px;
+  gap: 0.4rem;
+  align-items: center;
+}
+.counter__btn {
+  height: 50px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-strong);
+  background: var(--surface);
+  color: var(--ink);
+  display: grid;
+  place-items: center;
+  font-size: 1.2rem;
+}
+.counter__btn:hover {
+  border-color: var(--ink);
+}
+.counter__input {
+  width: 100%;
+  min-height: 50px;
+  border: 0;
+  background: transparent;
+  text-align: center !important;
+  font-family: var(--font-num);
+  font-size: 2.2rem;
+  font-weight: 700;
+  line-height: 1;
+  padding: 0;
+}
+.counter__input:focus {
+  background: var(--surface);
+  border-radius: var(--radius-sm);
+}
+
+.vote-preview {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.4rem 1rem;
+  font-size: var(--fs-sm);
+}
+
+.club-chips {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1rem;
+  font-size: var(--fs-sm);
+}
+
+/* ── Kluby i koalicja ── */
+.coalition-clubs {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 0.6rem;
+}
+.coalition-club {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-height: 60px;
+  padding: 0 0.9rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: transparent;
+  cursor: pointer;
+}
+.coalition-club input {
+  accent-color: var(--party);
+  width: 20px;
+  height: 20px;
+  margin: 0;
+}
+.coalition-club__name {
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.coalition-club b {
+  font-family: var(--font-display);
+  font-size: 1.7rem;
+  line-height: 1;
+}
+.coalition-club.is-active {
+  border-color: var(--party);
+  background: color-mix(in srgb, var(--party) 14%, var(--surface));
+}
+
+.coalition-meter {
+  position: relative;
+  margin: 2rem 0 2.2rem;
+}
+.coalition-meter__track {
+  display: flex;
+  height: 18px;
+  overflow: hidden;
+  border: 1.5px solid var(--ink);
+  background: var(--seat-empty);
+}
+.coalition-meter__seg {
+  transition: width 300ms ease;
+}
+.coalition-meter__mark {
+  position: absolute;
+  top: -6px;
+  height: 30px;
+  border-left: 2px dashed var(--ink);
+}
+.coalition-meter__mark span {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  transform: translateX(-50%);
+  font-size: var(--fs-xs);
+  font-weight: 700;
+  white-space: nowrap;
+}
+.coalition-meter__mark:nth-of-type(3) span {
+  top: auto;
+  bottom: 100%;
+}
+.coalition-summary {
+  font-size: var(--fs-lg);
+}
+.coalition-summary strong {
+  font-family: var(--font-display);
+  font-size: 1.6rem;
+}
+.coalition-flags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}

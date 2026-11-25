@@ -1,0 +1,113 @@
+/* Tryb Hot-Seat – pełnoekranowa kurtyna prywatności */
+.hotseat {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: grid;
+  place-items: center;
+  padding: 2rem;
+  background: var(--bg);
+  animation: fade-in 200ms ease;
+}
+
+.hotseat__cancel {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+}
+
+.hotseat__curtain {
+  width: min(900px, 100%);
+  min-height: min(70vh, 560px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1.2rem;
+  padding: 2rem;
+  border: 0;
+  border-radius: 2px;
+  border: 3px double rgb(255 255 255 / 55%);
+  color: #fff;
+  background:
+    repeating-linear-gradient(90deg, rgb(0 0 0 / 0%) 0 38px, rgb(0 0 0 / 14%) 38px 40px),
+    linear-gradient(160deg, color-mix(in srgb, var(--party) 92%, #000), color-mix(in srgb, var(--party) 55%, #000));
+  box-shadow: 0 30px 80px -30px rgb(0 0 0 / 60%);
+  text-align: center;
+  transition: transform var(--transition);
+}
+.hotseat__curtain:hover {
+  transform: scale(1.01);
+}
+
+.hotseat__progress {
+  font-size: var(--fs-sm);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  opacity: 0.85;
+}
+.hotseat__icon {
+  font-size: 4rem;
+}
+.hotseat__icon--ok {
+  color: var(--ok);
+}
+.hotseat__turn {
+  font-family: var(--font-display);
+  font-size: clamp(1.8rem, 4vw, 3rem);
+  font-weight: 700;
+  line-height: 1.15;
+}
+.hotseat__reveal {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.7rem 1.4rem;
+  border: 1px solid rgb(255 255 255 / 60%);
+  background: rgb(255 255 255 / 12%);
+  font-size: var(--fs-lg);
+  font-weight: 700;
+}
+.hotseat__privacy {
+  opacity: 0.85;
+}
+
+.hotseat__panel {
+  width: min(720px, 100%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.8rem;
+  padding: 2rem;
+  border-radius: 2px;
+  border-left: var(--card-border);
+  border-right: var(--card-border);
+  border-bottom: var(--card-border);
+  background: var(--surface);
+  border-top: 10px solid var(--party, var(--primary));
+  box-shadow: var(--shadow);
+  text-align: center;
+}
+.hotseat__panel-head h2 {
+  font-size: var(--fs-xxl);
+}
+.hotseat__panel .tally-inputs {
+  width: 100%;
+}
+.tally-inputs--big .input {
+  font-size: 2rem;
+  min-height: 64px;
+}
+.hotseat__quick {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  justify-content: center;
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+}

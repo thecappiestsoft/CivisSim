@@ -1,0 +1,56 @@
+[
+  {
+    "id": "kom_1",
+    "name": { "pl": "Koalicja Obywatelska Uczniów", "en": "Students' Civic Coalition" },
+    "colorHex": "#2563EB",
+    "type": "COALITION",
+    "isNationalMinority": false,
+    "votes": 14250,
+    "spectrum": 45
+  },
+  {
+    "id": "kom_2",
+    "name": { "pl": "Mniejszość Regionalna", "en": "Regional Minority" },
+    "colorHex": "#16A34A",
+    "type": "SINGLE",
+    "isNationalMinority": true,
+    "votes": 1850,
+    "spectrum": 55
+  },
+  {
+    "id": "kom_3",
+    "name": { "pl": "Ruch Zielonej Szkoły", "en": "Green School Movement" },
+    "colorHex": "#0D9488",
+    "type": "SINGLE",
+    "isNationalMinority": false,
+    "votes": 6120,
+    "spectrum": 20
+  },
+  {
+    "id": "kom_4",
+    "name": { "pl": "Porozumienie Tradycji", "en": "Tradition Alliance" },
+    "colorHex": "#B45309",
+    "type": "SINGLE",
+    "isNationalMinority": false,
+    "votes": 12980,
+    "spectrum": 80
+  },
+  {
+    "id": "kom_5",
+    "name": { "pl": "Lewica Samorządowa", "en": "Self-Government Left" },
+    "colorHex": "#DC2626",
+    "type": "SINGLE",
+    "isNationalMinority": false,
+    "votes": 4410,
+    "spectrum": 8
+  },
+  {
+    "id": "kom_6",
+    "name": { "pl": "Partia Wolnej Przerwy", "en": "Free Break Party" },
+    "colorHex": "#7C3AED",
+    "type": "SINGLE",
+    "isNationalMinority": false,
+    "votes": 2390,
+    "spectrum": 92
+  }
+]

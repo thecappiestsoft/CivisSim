@@ -1,0 +1,9 @@
+/* Punkt wejścia stylów – kolejność ma znaczenie */
+@import './fonts.css';
+@import './tokens.css';
+@import './base.css';
+@import './layout.css';
+@import './components.css';
+@import './electoral.css';
+@import './parliament.css';
+@import './hotseat.css';

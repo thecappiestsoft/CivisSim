@@ -1,0 +1,103 @@
+{
+  "meta": {
+    "app": "CivisSim",
+    "schemaVersion": "1.0.0",
+    "createdAt": "2026-11-12T10:15:00Z",
+    "savedAt": "2026-11-13T06:39:54.128Z",
+    "classLabel": "Klasa 3A — Wybory i ustawa o czterodniowym tygodniu nauki",
+    "integritySha256": "9270aa93bde05514d9d3f74e4dfc6210550a54990cdf3d4c476201f9d6638be0"
+  },
+  "config": {
+    "totalSeats": 460,
+    "quorumRequired": 230,
+    "singlePartyThreshold": 0.05,
+    "coalitionThreshold": 0.08,
+    "allocationMethod": "DHONDT",
+    "districtMode": "SINGLE",
+    "seed": "civis-2026"
+  },
+  "committees": [
+    {
+      "id": "kom_1",
+      "name": "Koalicja Obywatelska Uczniów",
+      "colorHex": "#2563EB",
+      "type": "COALITION",
+      "isNationalMinority": false,
+      "votes": 14250,
+      "spectrum": 45,
+      "seatsWon": 156
+    },
+    {
+      "id": "kom_2",
+      "name": "Mniejszość Regionalna",
+      "colorHex": "#16A34A",
+      "type": "SINGLE",
+      "isNationalMinority": true,
+      "votes": 1850,
+      "spectrum": 55,
+      "seatsWon": 20
+    },
+    {
+      "id": "kom_3",
+      "name": "Ruch Zielonej Szkoły",
+      "colorHex": "#0D9488",
+      "type": "SINGLE",
+      "isNationalMinority": false,
+      "votes": 6120,
+      "spectrum": 20,
+      "seatsWon": 67
+    },
+    {
+      "id": "kom_4",
+      "name": "Porozumienie Tradycji",
+      "colorHex": "#B45309",
+      "type": "SINGLE",
+      "isNationalMinority": false,
+      "votes": 12980,
+      "spectrum": 80,
+      "seatsWon": 143
+    },
+    {
+      "id": "kom_5",
+      "name": "Lewica Samorządowa",
+      "colorHex": "#DC2626",
+      "type": "SINGLE",
+      "isNationalMinority": false,
+      "votes": 4410,
+      "spectrum": 8,
+      "seatsWon": 48
+    },
+    {
+      "id": "kom_6",
+      "name": "Partia Wolnej Przerwy",
+      "colorHex": "#7C3AED",
+      "type": "SINGLE",
+      "isNationalMinority": false,
+      "votes": 2390,
+      "spectrum": 92,
+      "seatsWon": 26
+    }
+  ],
+  "legislativeSession": {
+    "billTitle": "Ustawa o czterodniowym tygodniu nauki",
+    "billPresetId": "bill_4day_week",
+    "currentStage": "SEJM_READING_1_2",
+    "sejmAmendments": [],
+    "sejmVotesHistory": [],
+    "senateAmendments": [],
+    "senateDecision": null,
+    "presidentialAction": null,
+    "presidentName": "",
+    "log": []
+  },
+  "electoral": {
+    "snapshot": null
+  },
+  "students": [
+    "Ania K.",
+    "Bartek M.",
+    "Celina W.",
+    "Darek P.",
+    "Ewa S."
+  ]
+}

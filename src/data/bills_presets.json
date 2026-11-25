@@ -1,0 +1,63 @@
+[
+  {
+    "id": "bill_4day_week",
+    "title": { "pl": "Ustawa o czterodniowym tygodniu nauki", "en": "Four-Day School Week Act" },
+    "summary": {
+      "pl": "Skraca tydzień nauki do czterech dni, wydłużając jednocześnie dzień lekcyjny.",
+      "en": "Shortens the school week to four days while lengthening the school day."
+    },
+    "suggestedAmendments": [
+      { "pl": "Wydłużenie lekcji o 10 min", "en": "Extend lessons by 10 minutes" },
+      { "pl": "Piątek jako dzień projektów", "en": "Friday as a project day" },
+      { "pl": "Okres próbny 1 semestr", "en": "One-semester trial period" }
+    ]
+  },
+  {
+    "id": "bill_phones",
+    "title": { "pl": "Ustawa o zakazie telefonów na przerwach", "en": "Phone-Free Breaks Act" },
+    "summary": {
+      "pl": "Wprowadza zakaz korzystania z telefonów komórkowych podczas przerw w szkołach podstawowych i średnich.",
+      "en": "Bans the use of mobile phones during breaks in primary and secondary schools."
+    },
+    "suggestedAmendments": [
+      { "pl": "Wyjątek dla długiej przerwy", "en": "Exception for the long break" },
+      { "pl": "Szafki depozytowe na telefony", "en": "Phone deposit lockers" }
+    ]
+  },
+  {
+    "id": "bill_budget",
+    "title": { "pl": "Ustawa budżetowa samorządu uczniowskiego", "en": "Student Council Budget Act" },
+    "summary": {
+      "pl": "Określa podział rocznego budżetu samorządu między wycieczki, sprzęt sportowy i wydarzenia kulturalne.",
+      "en": "Sets out how the council's annual budget is split between trips, sports equipment and cultural events."
+    },
+    "suggestedAmendments": [
+      { "pl": "Rezerwa celowa 10% na nagłe wydatki", "en": "10% contingency reserve" },
+      { "pl": "Budżet partycypacyjny dla klas", "en": "Participatory budget for classes" }
+    ]
+  },
+  {
+    "id": "bill_homework",
+    "title": { "pl": "Ustawa o ograniczeniu prac domowych", "en": "Homework Limitation Act" },
+    "summary": {
+      "pl": "Ogranicza zadawanie prac domowych na weekendy i ferie.",
+      "en": "Restricts homework assigned over weekends and school holidays."
+    },
+    "suggestedAmendments": [
+      { "pl": "Wyjątek dla klas maturalnych", "en": "Exception for final-year classes" },
+      { "pl": "Limit 30 minut dziennie", "en": "30-minute daily limit" }
+    ]
+  },
+  {
+    "id": "bill_canteen",
+    "title": { "pl": "Ustawa o zdrowej stołówce", "en": "Healthy Canteen Act" },
+    "summary": {
+      "pl": "Wprowadza obowiązkowe menu wegetariańskie i zakaz słodzonych napojów w sklepikach szkolnych.",
+      "en": "Introduces a mandatory vegetarian menu and bans sugary drinks in school shops."
+    },
+    "suggestedAmendments": [
+      { "pl": "Darmowa woda w każdej sali", "en": "Free water in every classroom" },
+      { "pl": "Wejście w życie od września", "en": "Entry into force from September" }
+    ]
+  }
+]
