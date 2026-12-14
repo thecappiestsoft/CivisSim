@@ -1,5 +1,7 @@
 # CivisSim — symulator procesu wyborczego i legislacyjnego
 
+🌐 **Opis, zrzuty ekranu i wskazówki dla nauczycieli:** [CivisSim na CappySoft.pl](https://cappysoft.pl/2026/11/17/civissim/)
+
 Aplikacja edukacyjna na tablicę interaktywną: wybory do Sejmu (progi, D'Hondt, Sainte-Laguë,
 zmodyfikowana Sainte-Laguë, Hare-Niemeyer, 1 lub 41 okręgów) oraz ścieżka legislacyjna
 Sejm → Senat → Prezydent (art. 118–122 Konstytucji RP) z tajnym głosowaniem klubów (Hot-Seat).
