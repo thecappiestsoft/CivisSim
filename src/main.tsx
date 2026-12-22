@@ -4,6 +4,7 @@ import App from './App';
 import { detectInitialLang, I18nProvider } from './i18n/I18nContext';
 import { loadAutosave } from './store/persistence';
 import { createInitialState, simStore } from './store/simStore';
+import { bootRoom } from './room/room';
 import { ThemeProvider } from './theme/ThemeContext';
 import { ToastProvider } from './ui/common/Toast';
 import './styles/index.css';
@@ -25,3 +26,5 @@ createRoot(document.getElementById('root')!).render(
     </ThemeProvider>
   </StrictMode>,
 );
+
+void bootRoom(lang);

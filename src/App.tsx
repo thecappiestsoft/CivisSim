@@ -1,5 +1,8 @@
 import { useEffect, useState } from 'react';
 import { useI18n } from './i18n/I18nContext';
+import { GuestApp } from './room/GuestApp';
+import { useRoom } from './room/room';
+import { RoomDialogs } from './room/RoomDialogs';
 import { actions } from './store/simStore';
 import { useAutosave } from './store/useAutosave';
 import { useToast } from './ui/common/Toast';
@@ -13,7 +16,12 @@ import { AboutView } from './ui/about/AboutView';
 const isTypingTarget = (el: EventTarget | null) =>
   el instanceof HTMLElement && (el.isContentEditable || ['INPUT', 'TEXTAREA', 'SELECT'].includes(el.tagName));
 
+/** Telefon ucznia w pokoju pokazuje tylko swój ekran i niczego nie zapisuje w autozapisie. */
 export default function App({ restoredAt }: { restoredAt: string | null }) {
+  return useRoom().guest ? <GuestApp /> : <HostApp restoredAt={restoredAt} />;
+}
+
+function HostApp({ restoredAt }: { restoredAt: string | null }) {
   const [tab, setTab] = useState<TabId>('electoral');
   const { t, fmt } = useI18n();
   const toast = useToast();
@@ -60,6 +68,7 @@ export default function App({ restoredAt }: { restoredAt: string | null }) {
         {tab === 'about' && <AboutView />}
       </main>
       <Footer />
+      <RoomDialogs />
     </div>
   );
 }

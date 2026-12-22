@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { useI18n } from '../../../i18n/I18nContext';
+import { openRoundOf, useRoom } from '../../../room/room';
 import { BILL_PRESETS } from '../../../store/simStore';
 import { ChevronRight } from '../../common/icons';
 import { VotePanel } from '../VotePanel';
@@ -8,7 +9,10 @@ import type { StageProps } from './stageProps';
 /** I i II czytanie: zgłaszanie i głosowanie poprawek, przejście do III czytania. */
 export function SejmReadingStage({ session, fire }: StageProps) {
   const { t, lang } = useI18n();
-  const [title, setTitle] = useState('');
+  const [typed, setTitle] = useState('');
+  // W trakcie głosowania klasy treść poprawki jest zablokowana: uczniowie głosują nad tym, co widzą na telefonach.
+  const voted = openRoundOf(useRoom().host, 'sejm')?.meta.subject;
+  const title = voted ?? typed;
   const preset = BILL_PRESETS.find((b) => b.id === session.billPresetId);
   const suggestions = (preset?.suggestedAmendments ?? []).map((a) => a[lang]);
 
@@ -34,13 +38,13 @@ export function SejmReadingStage({ session, fire }: StageProps) {
 
       <label className="field">
         <span className="field__label">{t('parliament.amendmentTitle')}</span>
-        <input className="input" value={title} placeholder={t('parliament.amendmentPlaceholder')} onChange={(e) => setTitle(e.target.value)} />
+        <input className="input" value={title} disabled={voted !== undefined} placeholder={t('parliament.amendmentPlaceholder')} onChange={(e) => setTitle(e.target.value)} />
       </label>
       {suggestions.length > 0 && (
         <div className="suggestions">
           <span className="muted small">{t('parliament.suggested')}</span>
           {suggestions.map((s) => (
-            <button key={s} className="chip" onClick={() => setTitle(s)}>
+            <button key={s} className="chip" disabled={voted !== undefined} onClick={() => setTitle(s)}>
               {s}
             </button>
           ))}
@@ -51,6 +55,7 @@ export function SejmReadingStage({ session, fire }: StageProps) {
         title={t('parliament.voteOnAmendment')}
         rule="SIMPLE"
         hint={title.trim() ? `„${title.trim()}”` : t('parliament.amendmentNeedsTitle')}
+        subject={title.trim()}
         disabled={!title.trim()}
         onSubmit={(tally, byClub) => {
           fire({ type: 'SUBMIT_AMENDMENT', title: title.trim(), tally, byClub });

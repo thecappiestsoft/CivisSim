@@ -17,6 +17,7 @@ import {
   qualifiedThreeFifths,
   simpleMajority,
 } from '../src/core/coalitionCalc';
+import { classTally, splitClubSeats } from '../src/core/classVote';
 import { createLegislativeSession, transition } from '../src/core/legislativeFsm';
 import { canonicalJson, computeIntegrity, verifyIntegrity } from '../src/core/checksum';
 import { assignSeats, layoutHemicycle } from '../src/core/hemicycle';
@@ -177,5 +178,31 @@ describe('checksum & hemicycle', () => {
   it('sala ma dokładnie N miejsc', () => {
     for (const n of [1, 7, 30, 100, 460]) assert.equal(layoutHemicycle(n).points.length, n);
     assert.deepEqual(assignSeats([{ id: 'r', seats: 1, spectrum: 90 }, { id: 'l', seats: 2, spectrum: 10 }], 4), ['l', 'l', 'r', null]);
+  });
+});
+
+describe('classVote', () => {
+  const none = { za: 0, przeciw: 0, wstrz: 0, absent: 0 };
+
+  it('dzieli mandaty klubu proporcjonalnie do głosów uczniów, reszta to nieobecni', () => {
+    assert.deepEqual(splitClubSeats(100, { ...none, za: 3, przeciw: 1 }, 's'), { za: 75, przeciw: 25, wstrz: 0 });
+    assert.deepEqual(splitClubSeats(90, { ...none, za: 1, wstrz: 1, absent: 1 }, 's'), { za: 30, przeciw: 0, wstrz: 30 });
+    assert.deepEqual(splitClubSeats(10, none, 's'), { za: 0, przeciw: 0, wstrz: 0 });
+  });
+
+  it('zawsze rozdaje wszystkie mandaty, a remis reszt nie faworyzuje jednej strony', () => {
+    for (let seats = 1; seats < 60; seats++) for (let za = 0; za < 6; za++) for (let przeciw = 0; przeciw < 6; przeciw++) {
+      if (za + przeciw === 0) continue;
+      const r = splitClubSeats(seats, { ...none, za, przeciw }, 's');
+      assert.equal(r.za + r.przeciw, seats);
+    }
+    const wins = Array.from({ length: 400 }, (_, i) => splitClubSeats(1, { ...none, za: 1, przeciw: 1 }, `s${i}`).za).reduce((a, b) => a + b, 0);
+    assert.ok(wins > 120 && wins < 280, `ZA wygrywa remis ${wins}/400`);
+  });
+
+  it('klub bez uczniów głosuje według ustawienia, uczeń bez klubu nie ma wpływu', () => {
+    const clubs = [{ id: 'A', seats: 60 }, { id: 'B', seats: 40 }, { id: 'C', seats: 10 }];
+    const r = classTally(clubs, [{ club: 'A', choice: 'za' }, { club: 'A', choice: null }, { club: null, choice: 'przeciw' }], { B: 'przeciw', A: 'przeciw' }, 's');
+    assert.deepEqual(r, { A: { za: 30, przeciw: 0, wstrz: 0 }, B: { za: 0, przeciw: 40, wstrz: 0 }, C: { za: 0, przeciw: 0, wstrz: 0 } });
   });
 });

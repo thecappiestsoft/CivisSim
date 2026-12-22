@@ -1,5 +1,6 @@
 import { useI18n } from '../../i18n/I18nContext';
 import { actions, simStore, useSim } from '../../store/simStore';
+import { RoomChip } from '../../room/RoomDialogs';
 import { LogoMark, RedoIcon, UndoIcon } from '../common/icons';
 import { LangToggle } from './LangToggle';
 import { ThemeToggle } from './ThemeToggle';
@@ -51,6 +52,7 @@ export function Header({ tab, onTab }: HeaderProps) {
       </nav>
 
       <div className="app-header__tools">
+        <RoomChip />
         <div className="btn-group">
           <button className="icon-btn icon-btn--boxed" onClick={actions.undo} disabled={!simStore.canUndo()} aria-label={t('toolbar.undo')} title={t('toolbar.undo')}>
             <UndoIcon />

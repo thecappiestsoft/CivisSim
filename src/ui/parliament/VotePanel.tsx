@@ -10,6 +10,8 @@ import {
 } from '../../core/coalitionCalc';
 import type { VoteTally } from '../../core/types';
 import { useI18n } from '../../i18n/I18nContext';
+import { SejmClassVote } from '../../room/ClassVoting';
+import { announce, openRoundOf, useRoom } from '../../room/room';
 import { seatsOf, useElection, useSim } from '../../store/simStore';
 import { CheckIcon, EyeOffIcon, HandIcon, MinusIcon, PlusIcon, XIcon } from '../common/icons';
 import { Segmented } from '../common/Segmented';
@@ -22,6 +24,8 @@ interface Props {
   title: string;
   rule: MajorityRule;
   hint?: string;
+  /** Treść poprawki – wraca do pola po odświeżeniu strony w trakcie głosowania klasy. */
+  subject?: string;
   disabled?: boolean;
   onSubmit: (tally: VoteTally, byClub?: Record<string, VoteTally>) => void;
 }
@@ -35,12 +39,14 @@ export function evaluateRule(rule: MajorityRule, t: VoteTally): boolean {
 }
 
 /** Panel głosowania: jawne (sumy) lub tajne klubowe (Hot-Seat) + podgląd reguły większości. */
-export function VotePanel({ title, rule, hint, disabled, onSubmit }: Props) {
+export function VotePanel({ title, rule, hint, subject, disabled, onSubmit }: Props) {
   const { t } = useI18n();
   const config = useSim((s) => s.config);
   const committees = useSim((s) => s.committees);
   const seats = seatsOf(useElection());
-  const [mode, setMode] = useState<'open' | 'hotseat'>('open');
+  const [mode, setMode] = useState<'open' | 'hotseat' | 'room'>('open');
+  const roomVote = openRoundOf(useRoom().host, 'sejm') !== null;
+  const shown = roomVote ? 'room' : mode;
   const [tally, setTally] = useState<VoteTally>(EMPTY);
   const [hotseatOpen, setHotseatOpen] = useState(false);
 
@@ -61,6 +67,7 @@ export function VotePanel({ title, rule, hint, disabled, onSubmit }: Props) {
         : t('vote.ruleQualified', { n: qualifiedThreeFifthsRequired(tally) });
 
   const submit = (finalTally: VoteTally, byClub?: Record<string, VoteTally>) => {
+    announce({ title, passed: isQuorumMet(finalTally, config.quorumRequired) && evaluateRule(rule, finalTally), tally: finalTally });
     onSubmit(finalTally, byClub);
     setTally(EMPTY);
   };
@@ -81,18 +88,20 @@ export function VotePanel({ title, rule, hint, disabled, onSubmit }: Props) {
         <Segmented
           ariaLabel={title}
           size="sm"
-          value={mode}
+          className="segmented--three"
+          value={shown}
           onChange={setMode}
           options={[
             { value: 'open', label: t('vote.modeOpen') },
             { value: 'hotseat', label: <><EyeOffIcon /> {t('vote.modeHotseat')}</> },
+            { value: 'room', label: t('room.mode') },
           ]}
         />
       </div>
       {hint && <p className="muted">{hint}</p>}
       <p className="rule-pill">{ruleText}</p>
 
-      {mode === 'open' ? (
+      {shown === 'open' ? (
         <>
           <div className="counters">
             {(['za', 'przeciw', 'wstrz'] as const).map((k) => {
@@ -134,6 +143,8 @@ export function VotePanel({ title, rule, hint, disabled, onSubmit }: Props) {
         </>
       ) : clubs.length === 0 ? (
         <p className="callout callout--info">{t('vote.hotseatNeedsSeats')}</p>
+      ) : shown === 'room' ? (
+        <SejmClassVote clubs={clubs} title={title} hint={hint} subject={subject} disabled={disabled} onComplete={finishHotseat} />
       ) : (
         <>
           <p className="muted">{t('vote.hotseatInfo')}</p>

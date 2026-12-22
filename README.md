@@ -7,10 +7,21 @@ zmodyfikowana Sainte-Laguë, Hare-Niemeyer, 1 lub 41 okręgów) oraz ścieżka l
 Sejm → Senat → Prezydent (art. 118–122 Konstytucji RP) z tajnym głosowaniem klubów (Hot-Seat).
 Interfejs po polsku i angielsku, motyw jasny i ciemny.
 
-Działa w całości w przeglądarce: nie wysyła żadnych danych, stan lekcji zapisuje w pliku `.civis`
+Działa w całości w przeglądarce: poza opcjonalnym pokojem klasy nie wysyła żadnych danych, stan lekcji zapisuje w pliku `.civis`
 (JSON + SHA-256) oraz awaryjnie w `localStorage`.
 
 © 2026 CappySoft.pl
+
+## Pokój klasy (dodatek)
+
+Uczniowie dołączają telefonem kodem lub QR, pod losowymi pseudonimami. Pokój otwiera przycisk w zakładce I, II albo III.
+
+- **Wybory w klasie:** każdy telefon dostaje kartę do głosowania z komitetami. Głosy są tajne, a przy mniej niż 5 wynik zostaje ukryty. Jeden głos liczy się jak 10 000 i trafia do tabeli, więc od razu widać progi i podział mandatów. „Cofnij” przywraca poprzednie liczby.
+- **Głosowanie w Sejmie:** uczniowie trafiają po równo do klubów i głosują za, przeciw albo wstrzymują się. Mandaty klubu dzielą się proporcjonalnie do głosów jego uczniów (największe reszty), brak głosu to nieobecność. O klubach bez uczniów decyduje osoba prowadząca. Działa przy poprawkach, III czytaniu, stanowisku Senatu i wecie.
+- W trakcie widać tylko liczbę oddanych głosów. Zmiana komitetów lub etapu przerywa nieaktualne głosowanie.
+- Treść jest szyfrowana, a serwery pośredniczące widzą tylko zaszyfrowane dane. Tylko ten dodatek wymaga internetu. Głosowanie jawne i tajne przy komputerze działają jak dotąd.
+
+Połączenie: [KapiRoom](https://github.com/thecappiestsoft/KapiRoom) (`src/vendor/kapi-room.js`, kopia modułu, nie zmieniać tutaj). Kod w `src/room/`, przeliczanie głosów w `src/core/classVote.ts`. Test w przeglądarce, po `npm run build:all`: `node scripts/room-test.cjs` (Chrome albo Edge).
 
 ---
 

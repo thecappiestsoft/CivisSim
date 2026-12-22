@@ -155,6 +155,10 @@ export const actions = {
       { coalesceKey: `committee:${id}:${Object.keys(patch).join(',')}` },
     );
   },
+  /** Wszystkie głosy naraz, np. z głosowania klasy; poprzedni podział zostaje w kolumnie Delta. */
+  setAllVotes(votes: Record<string, number>) {
+    set((s) => ({ ...s, snapshot: snapshotOf(s) ?? s.snapshot, committees: s.committees.map((c) => ({ ...c, votes: votes[c.id] ?? c.votes })) }));
+  },
   removeCommittee(id: string) {
     set((s) => ({ ...s, committees: s.committees.filter((c) => c.id !== id) }));
   },

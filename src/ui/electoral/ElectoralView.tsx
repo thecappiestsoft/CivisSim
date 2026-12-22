@@ -1,3 +1,4 @@
+import { ElectionVote } from '../../room/ClassVoting';
 import { CommitteesEditor } from './CommitteesEditor';
 import { ConfigPanel } from './ConfigPanel';
 import { ResultsPanel } from './ResultsPanel';
@@ -11,6 +12,7 @@ export function ElectoralView() {
         <CommitteesEditor />
         <ConfigPanel />
       </div>
+      <ElectionVote />
       <ResultsPanel />
       <StepByStepPanel />
     </div>

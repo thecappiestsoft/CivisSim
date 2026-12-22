@@ -7,6 +7,8 @@ import {
   saveTextFile,
   suggestedFileName,
 } from '../../store/persistence';
+import { showDialog } from '../../room/room';
+import { OpenRoomButton } from '../../room/RoomDialogs';
 import { actions, BILL_PRESETS, simStore, useSim } from '../../store/simStore';
 import { Card } from '../common/Card';
 import { DownloadIcon, PlusIcon, UploadIcon } from '../common/icons';
@@ -83,6 +85,14 @@ export function SessionView() {
             <button className="btn btn--ghost" onClick={newSession}>
               <PlusIcon /> {t('session.newSession')}
             </button>
+          </div>
+        </Card>
+
+        <Card title={t('room.title')}>
+          <p className="muted">{t('room.info')}</p>
+          <div className="button-column">
+            <OpenRoomButton />
+            <button className="btn btn--ghost" onClick={() => showDialog('join')}>{t('room.haveCode')}</button>
           </div>
         </Card>
 
