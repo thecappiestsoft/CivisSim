@@ -1,4 +1,4 @@
-/** Typy tylko tych części modułu KapiRoom, których używa CivisSim. */
+/** Typy tylko tych części modułu CappyRoom, których używa CivisSim. */
 export interface KrPerson { id: string; nick: string; team: string | null; pilot: boolean; online: boolean }
 export interface KrTeam { id: string; name: string; color: string }
 export interface KrOption { id: string; text: string; color?: string }
@@ -18,7 +18,7 @@ export interface KrGuest<M = unknown> extends KrBase {
   me: KrPerson | null; state: unknown; teams: KrTeam[]; round: KrRound<M> | null; vote(id: string): Promise<void>; leave(): void;
 }
 interface KrWidget { destroy(): void }
-declare const KapiRoom: {
+declare const CappyRoom: {
   version: string;
   support(): string;
   errorText(e: unknown, lang: string): string;
@@ -32,4 +32,4 @@ declare const KapiRoom: {
     people(el: Element, r: KrHost<never>, o: object): KrWidget;
   };
 };
-export default KapiRoom;
+export default CappyRoom;

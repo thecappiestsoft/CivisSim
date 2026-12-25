@@ -1,6 +1,6 @@
 /**
  * room.ts – pokój klasy (dodatek): uczniowie głosują z telefonów w wyborach i w Sejmie.
- * Jedyne miejsce, które rozmawia z modułem KapiRoom (src/vendor, kopia, nie zmieniać tutaj).
+ * Jedyne miejsce, które rozmawia z modułem CappyRoom (src/vendor, kopia, nie zmieniać tutaj).
  * Bez pokoju aplikacja niczego nie wysyła i działa jak dotąd.
  */
 import { useSyncExternalStore } from 'react';
@@ -8,7 +8,7 @@ import { classTally, type Choice, type ClubFill } from '../core/classVote';
 import type { Committee, VoteTally } from '../core/types';
 import { actions, computeElection, seatsOf, simStore } from '../store/simStore';
 import type { SessionState } from '../store/sessionTypes';
-import KapiRoom, { type KrGuest, type KrHost, type KrRound } from '../vendor/kapi-room.js';
+import CappyRoom, { type KrGuest, type KrHost, type KrRound } from '../vendor/kapi-room.js';
 
 /** Mniej głosów w tajnych wyborach = wynik ukryty, żeby nikogo nie dało się rozpoznać. */
 export const MIN_VOTES = 5;
@@ -41,10 +41,10 @@ export function roomOptions(): object {
   return o;
 }
 
-const fail = (e: unknown) => set({ busy: false, notice: { kind: 'error', text: KapiRoom.errorText(e, lang) } });
+const fail = (e: unknown) => set({ busy: false, notice: { kind: 'error', text: CappyRoom.errorText(e, lang) } });
 export const clearNotice = () => set({ notice: null });
 export const showDialog = (dialog: RoomView['dialog']) => {
-  const problem = dialog && KapiRoom.support();
+  const problem = dialog && CappyRoom.support();
   if (problem) fail(problem); else set({ dialog });
 };
 export const setRoomLang = (l: string) => { lang = l; sync(); };
@@ -94,10 +94,10 @@ function attachHost(h: Host) {
 export async function openRoom() {
   if (view.host) return showDialog('code');
   if (view.busy) return;
-  const problem = KapiRoom.support();
+  const problem = CappyRoom.support();
   if (problem) return fail(problem);
   set({ busy: true });
-  try { attachHost(await KapiRoom.create(roomOptions()) as unknown as Host); showDialog('code'); } catch (e) { fail(e); }
+  try { attachHost(await CappyRoom.create(roomOptions()) as unknown as Host); showDialog('code'); } catch (e) { fail(e); }
 }
 
 export function startElection(question: string) {
@@ -158,12 +158,12 @@ export function leaveRoom() {
 /** Po odświeżeniu strony wraca pokój prowadzącego albo miejsce ucznia; link z kodem otwiera dołączanie. */
 export async function bootRoom(initialLang: string) {
   lang = initialLang;
-  if (KapiRoom.support()) return;
+  if (CappyRoom.support()) return;
   try {
-    const h = await KapiRoom.resumeHost(roomOptions());
+    const h = await CappyRoom.resumeHost(roomOptions());
     if (h) return attachHost(h as unknown as Host);
-    const g = await KapiRoom.resumeJoin(roomOptions());
+    const g = await CappyRoom.resumeJoin(roomOptions());
     if (g) return attachGuest(g as unknown as Guest);
   } catch (e) { fail(e); }
-  if (KapiRoom.parseJoin(location.hash)) showDialog('join');
+  if (CappyRoom.parseJoin(location.hash)) showDialog('join');
 }

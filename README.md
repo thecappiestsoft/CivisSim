@@ -21,7 +21,7 @@ Uczniowie dołączają telefonem kodem lub QR, pod losowymi pseudonimami. Pokój
 - W trakcie widać tylko liczbę oddanych głosów. Zmiana komitetów lub etapu przerywa nieaktualne głosowanie.
 - Treść jest szyfrowana, a serwery pośredniczące widzą tylko zaszyfrowane dane. Tylko ten dodatek wymaga internetu. Głosowanie jawne i tajne przy komputerze działają jak dotąd.
 
-Połączenie: [KapiRoom](https://github.com/thecappiestsoft/KapiRoom) (`src/vendor/kapi-room.js`, kopia modułu, nie zmieniać tutaj). Kod w `src/room/`, przeliczanie głosów w `src/core/classVote.ts`. Test w przeglądarce, po `npm run build:all`: `node scripts/room-test.cjs` (Chrome albo Edge).
+Połączenie: [CappyRoom](https://github.com/thecappiestsoft/CappyRoom) (`src/vendor/kapi-room.js`, kopia modułu, nie zmieniać tutaj). Kod w `src/room/`, przeliczanie głosów w `src/core/classVote.ts`. Test w przeglądarce, po `npm run build:all`: `node scripts/room-test.cjs` (Chrome albo Edge).
 
 ---
 

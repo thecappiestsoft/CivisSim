@@ -2,10 +2,10 @@ import { useEffect, useRef, type ReactNode } from 'react';
 import { useI18n } from '../i18n/I18nContext';
 import { XIcon } from '../ui/common/icons';
 import { useToast } from '../ui/common/Toast';
-import KapiRoom, { type KrGuest, type KrHost } from '../vendor/kapi-room.js';
+import CappyRoom, { type KrGuest, type KrHost } from '../vendor/kapi-room.js';
 import { attachGuest, clearNotice, openRoom, roomOptions, setRoomLang, showDialog, useRoom } from './room';
 
-/** Miejsce na gotowy ekran KapiRoom (kod, dołączanie, lista osób). */
+/** Miejsce na gotowy ekran CappyRoom (kod, dołączanie, lista osób). */
 function KrBox({ mount, deps }: { mount: (el: HTMLElement) => { destroy(): void }; deps: unknown[] }) {
   const ref = useRef<HTMLDivElement>(null);
   useEffect(() => {
@@ -48,11 +48,11 @@ export function RoomDialogs() {
     const h = host as unknown as KrHost<never>;
     return (
       <Dialog title={t('room.codeTitle')}>
-        <KrBox deps={[host, lang]} mount={(el) => KapiRoom.ui.host(el, h, { lang })} />
+        <KrBox deps={[host, lang]} mount={(el) => CappyRoom.ui.host(el, h, { lang })} />
         <details className="room-people">
           <summary>{t('room.people')}</summary>
           <p className="muted small">{t('room.peopleHint')}</p>
-          <KrBox deps={[host, lang]} mount={(el) => KapiRoom.ui.people(el, h, { lang })} />
+          <KrBox deps={[host, lang]} mount={(el) => CappyRoom.ui.people(el, h, { lang })} />
         </details>
       </Dialog>
     );
@@ -60,7 +60,7 @@ export function RoomDialogs() {
   if (dialog === 'join') {
     return (
       <Dialog title={t('room.haveCode')}>
-        <KrBox deps={[lang]} mount={(el) => KapiRoom.ui.join(el, roomOptions(), { lang, onJoin: (g) => attachGuest(g as unknown as KrGuest<never>) })} />
+        <KrBox deps={[lang]} mount={(el) => CappyRoom.ui.join(el, roomOptions(), { lang, onJoin: (g) => attachGuest(g as unknown as KrGuest<never>) })} />
       </Dialog>
     );
   }

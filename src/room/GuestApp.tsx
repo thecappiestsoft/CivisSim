@@ -3,7 +3,7 @@ import { useEffect, useState } from 'react';
 import { useI18n } from '../i18n/I18nContext';
 import { partyStyle } from '../ui/common/cssVars';
 import { LogoMark } from '../ui/common/icons';
-import KapiRoom from '../vendor/kapi-room.js';
+import CappyRoom from '../vendor/kapi-room.js';
 import { leaveRoom, useRoom, type SharedState } from './room';
 
 const OVER = ['ended', 'kicked', 'left', 'replaced'];
@@ -24,7 +24,7 @@ export function GuestApp() {
 
   const vote = async (id: string) => {
     setSending(true); setError('');
-    try { await g.vote(id); setEdit(false); } catch (e) { setError(KapiRoom.errorText(e, lang)); }
+    try { await g.vote(id); setEdit(false); } catch (e) { setError(CappyRoom.errorText(e, lang)); }
     setSending(false);
   };
 
@@ -37,7 +37,7 @@ export function GuestApp() {
   );
 
   let body;
-  if (over) body = <h1>{g.status === 'replaced' ? KapiRoom.errorText('replaced', lang) : t('room.closed')}</h1>;
+  if (over) body = <h1>{g.status === 'replaced' ? CappyRoom.errorText('replaced', lang) : t('room.closed')}</h1>;
   else if (r?.meta.k === 'election' && !r.voted) body = (
     <>
       <p className="eyebrow">{t('room.ballot')}</p>
