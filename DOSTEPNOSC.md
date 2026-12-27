@@ -15,12 +15,12 @@ Błędy WCAG w axe przed i po poprawkach: 64 → 0. Liczone łącznie na 48 ekra
 - [x] Szerokie tabele przewija się klawiaturą (2.1.1)
 - [x] Menu i tabele mieszczą się na wąskim telefonie
 - [x] Liczby na zielonym tle są czytelne
+- [x] Klawiatura na dalszych ekranach: skrypt przeszedł klawiszem Tab 12 ekranów. Nigdzie się nie zaciął, a każdy element ma nazwę (2.1.1, 2.1.2, 4.1.2)
 
 ## Do zrobienia
 
 - [ ] Test z NVDA i ręczny test klawiaturą.
-- [ ] Okna i komunikaty: test klawiatury ich nie objął.
-- [ ] Klawiatura na dalszych ekranach: skrypt sprawdził tylko ekran startowy.
+- [ ] Okna: na sprawdzonych ekranach skrypt żadnego nie otworzył, więc zamykania klawiszem Esc nie potwierdził.
 
 ## Zgłaszanie problemów
 
