@@ -5,5 +5,6 @@ h1:focus, h2:focus { outline: none; }
 #a11y-polite { position: fixed; left: 0; top: 0; }
 main:focus, [role=main]:focus { outline: none; }
 th { position: relative; }
+svg[tabindex]:focus-visible, canvas[tabindex]:focus-visible { outline: 3px solid #1d4ed8; outline-offset: -3px; }
 /* kontrast (1.4.3), 320 px (1.4.10) */
 :root { --masthead-muted: #d8cfba; } [title^="Mniejszo"] > span, [title^="Regional Min"] > span { color: #000 !important; text-shadow: none; } @media (max-width: 480px) { .app-main, .card, .card__body, .app-tabs, .agenda__select, select.input { min-width: 0; max-width: 100%; } .app-tabs { flex-wrap: wrap; } .app-tabs__tab { color: inherit; } .ballot-row { flex-wrap: wrap; } .ballot-row__spectrum { max-width: 100%; min-width: 0; flex-wrap: wrap; } .oval-option, .oval-option__text, .oval-option__name { min-width: 0; max-width: 100%; overflow-wrap: anywhere; } .seal { width: 84px; height: 84px; margin-right: 8px; } }
