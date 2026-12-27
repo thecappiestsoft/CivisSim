@@ -8,6 +8,8 @@ import { bootRoom } from './room/room';
 import { ThemeProvider } from './theme/ThemeContext';
 import { ToastProvider } from './ui/common/Toast';
 import './styles/index.css';
+import './cappy-a11y.css';
+import './cappy-a11y.js';
 
 const lang = detectInitialLang();
 
