@@ -164,3 +164,7 @@ JSON (UTF-8): `meta` (wersja schematu, data, opis klasy, `integritySha256`), `co
 | `Ctrl+Y` / `Ctrl+Shift+Z` | Ponów |
 | `Alt+1…3` | Zakładki I. Wybory / II. Sejm i ustawa / III. Protokół sesji |
 | `Esc` | Przerwanie głosowania Hot-Seat |
+
+## Dostępność
+
+Stan dostępności (WCAG 2.2 AA) opisuje [DOSTEPNOSC.md](DOSTEPNOSC.md).

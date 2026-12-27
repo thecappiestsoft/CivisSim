@@ -1,0 +1,9 @@
+/* cappy-a11y v1 – wspólna warstwa */
+.a11y-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+h1:focus, h2:focus { outline: none; }
+.a11y-skok { position: fixed; left: 8px; top: 8px; z-index: 99; padding: 10px 16px; border-radius: 8px; background: #fff; color: #111; font-weight: 700; } .a11y-skok:not(:focus) { transform: translateY(-300%); }
+#a11y-polite { position: fixed; left: 0; top: 0; }
+main:focus, [role=main]:focus { outline: none; }
+th { position: relative; }
+/* kontrast (1.4.3), 320 px (1.4.10) */
+:root { --masthead-muted: #d8cfba; } [title^="Mniejszo"] > span, [title^="Regional Min"] > span { color: #000 !important; text-shadow: none; } @media (max-width: 480px) { .app-main, .card, .card__body, .app-tabs, .agenda__select, select.input { min-width: 0; max-width: 100%; } .app-tabs { flex-wrap: wrap; } .app-tabs__tab { color: inherit; } .ballot-row { flex-wrap: wrap; } .ballot-row__spectrum { max-width: 100%; min-width: 0; flex-wrap: wrap; } .oval-option, .oval-option__text, .oval-option__name { min-width: 0; max-width: 100%; overflow-wrap: anywhere; } .seal { width: 84px; height: 84px; margin-right: 8px; } }
